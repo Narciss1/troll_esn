@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votez pour moi</title>
+    <style>
+        body {
+            background-color: #39FF14; /* Vert fluo */
+            color: #FF00FF; /* Texte rose */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            animation: backgroundChange 3s infinite;
+        }
+
+        h1 {
+            font-size: 6rem; /* Augmenter la taille du texte */
+            font-weight: bold;
+            animation: clignoter 1s infinite;
+        }
+
+        button {
+            padding: 30px 60px; /* Plus gros bouton */
+            font-size: 40px; /* Texte encore plus gros */
+            background-color: #FFFF00; /* Jaune affreux */
+            color: #FF00FF; /* Texte rose */
+            border: 5px solid #0000FF; /* Bordure bleue */
+            margin-top: 50px;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+
+        button:active {
+            transform: translateX(-100px); /* Décalage plus important */
+        }
+
+        @keyframes backgroundChange {
+            0% { background-color: #39FF14; }
+            25% { background-color: #FF00FF; }
+            50% { background-color: #FFFF00; }
+            75% { background-color: #00FFFF; }
+            100% { background-color: #39FF14; }
+        }
+
+        @keyframes clignoter {
+            0% { color: #FF00FF; }
+            50% { color: #FFFF00; }
+            100% { color: #FF00FF; }
+        }
+
+        /* Style de l'image pop-up */
+        #popUpImage {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px; /* Taille de l'image plus grande */
+            border: 5px solid #FF00FF; /* Bordure rose */
+            border-radius: 15px; /* Coins arrondis */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Ombre */
+            background-color: rgba(255, 255, 255, 0.7); /* Fond semi-transparent */
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Votez pour moi</h1>
+
+    <button id="merciButton">Merci</button>
+    <img id="popUpImage" src="bryan.jpg" alt="Image pop-up" />
+
+    <script>
+        let clickCount = 0;
+        const merciButton = document.getElementById('merciButton');
+        const popUpImage = document.getElementById('popUpImage');
+
+        merciButton.addEventListener('click', function() {
+            clickCount++;
+
+            // À chaque clic, déplacer le bouton "Merci" vers la gauche
+            merciButton.style.transform = `translateX(-${clickCount * 100}px)`; 
+
+            if (clickCount === 3) {
+                popUpImage.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
